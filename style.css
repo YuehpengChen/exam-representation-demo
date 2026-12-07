@@ -1,0 +1,12 @@
+* {box-sizing:border-box}
+body {font:16px/1.5 system-ui,sans-serif;color:#202020;background:white;margin:0}
+main {max-width:51rem;margin:2rem auto;padding:0 1rem}
+h1 {font-size:1.65rem} h2 {font-size:1.2rem;margin:1.5rem 0 .35rem}
+fieldset {border:1px solid #aaa;padding:.65rem 1rem;display:flex;flex-wrap:wrap;gap:1rem}
+label {display:block;min-width:0;max-width:100%} fieldset {min-width:0} select {display:block;font:inherit;max-width:100%;margin:.2rem 0}
+table {border-collapse:collapse;width:100%;margin:.65rem 0;font-variant-numeric:tabular-nums}
+td,th {padding:.4rem;text-align:right;border-bottom:1px solid #ccc;vertical-align:top}
+th:first-child {text-align:left} tbody th {font-weight:400}
+details,footer {margin-top:1.3rem} summary {cursor:pointer} footer {font-size:.9rem}
+@media(max-width:32rem){main{margin:1rem auto} table{table-layout:fixed} td,th{overflow-wrap:anywhere;padding:.35rem .2rem;font-size:.85rem}}
+

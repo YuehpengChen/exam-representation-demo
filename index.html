@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Examination representation demo</title>
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body><main>
+<h1>Examination representation demo</h1>
+<p><strong>Synthetic data only.</strong> Compare two ways of compressing four fictional measurements. The numbers and models are generated in your browser. No participant records, published model weights or clinical estimates are used.</p>
+<noscript>Enable JavaScript to run this demonstration.</noscript>
+<fieldset><legend>Experiment</legend>
+<label>Latent dimensions <select id="width"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>Test batch <select id="batch"><option value="same">Matching units</option><option value="shift">Unmarked unit change (assay divided by 10)</option></select></label>
+</fieldset>
+<h2>Reconstruction error</h2>
+<p>Both models learn from the same 256 synthetic examples and reconstruct 96 other examples. Error is measured in training standard deviations; lower is better.</p>
+<table><thead><tr><th scope="col">Measurement</th><th scope="col">Principal components</th><th scope="col">Autoencoder</th></tr></thead><tbody id="errors"></tbody></table>
+<h2>Inspect one synthetic example</h2>
+<label>Example <select id="example"></select></label>
+<table><thead><tr><th scope="col">Measurement</th><th scope="col">Input</th><th scope="col">Linear reconstruction</th><th scope="col">Neural reconstruction</th></tr></thead><tbody id="values"></tbody></table>
+<details><summary>How the demonstration works</summary>
+<p>Principal component analysis (PCA) projects the measurements onto a smaller set of linear axes. The autoencoder is a neural network trained to reproduce its inputs through a bottleneck of the same width. These are small teaching models, not the 32-dimensional study models.</p>
+<p>Two random factors and independent noise generate the fictional measurements. Training means and standard deviations are reused for testing. The unit-change option divides only the test assay reading by ten without changing its label or refitting the models. The reference for the error is the input as received, including that discrepancy.</p>
+</details>
+<footer>Methods demonstration only. No uploads, tracking or clinical use.</footer>
+</main></body></html>
